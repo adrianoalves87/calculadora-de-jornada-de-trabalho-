@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Jornada Fácil | Calculadora de Horários</title>
+<style>
+:root{--navy:#101827;--blue:#2563eb;--blue-dark:#1d4ed8;--bg:#f3f6fb;--card:#fff;--ink:#182230;--muted:#667085;--line:#e4e9f0;--red:#b42318;--red-bg:#fff1f0;--green:#067647;--green-bg:#ecfdf3;--amber:#92400e;--amber-bg:#fffaeb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(130deg,#101827,#1e40af);color:#fff;padding:30px 18px 55px}.wrap{max-width:1100px;margin:auto}.brand{font-size:12px;font-weight:800;letter-spacing:.14em;color:#bfdbfe;text-transform:uppercase}h1{font-size:clamp(27px,5vw,38px);line-height:1.12;margin:8px 0}.intro{color:#dbeafe;margin:8px 0 0;max-width:720px}
+main{max-width:1100px;margin:-30px auto 40px;padding:0 16px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 8px 25px #1720330a}
+h2{font-size:19px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.rule{display:flex;align-items:flex-start;gap:12px}.badge{background:#dbeafe;color:#1e40af;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.rule p{margin:3px 0 0;color:var(--muted);font-size:14px}
+.scale-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.scale-option{flex:1;min-width:145px;border:1px solid var(--line);border-radius:12px;padding:13px;cursor:pointer;display:flex;gap:9px;align-items:flex-start}.scale-option:has(input:checked){border-color:var(--blue);background:#eff6ff}.scale-option input{margin-top:4px;accent-color:var(--blue)}.scale-option b{display:block}.scale-option small{color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.day{border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.day-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}.day-head strong{font-size:14px}.day-total{font-size:12px;color:var(--muted);background:#f2f4f7;border-radius:20px;padding:3px 8px;white-space:nowrap}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}input[type=time]{width:100%;min-width:0;padding:10px 8px;border:1px solid #cfd7e3;border-radius:9px;background:#fff;color:var(--ink);font:inherit}input:focus{outline:2px solid #93c5fd;border-color:var(--blue)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}button{border:0;border-radius:10px;padding:11px 17px;font:700 14px system-ui;cursor:pointer}.primary{background:var(--blue);color:white}.primary:hover{background:var(--blue-dark)}.secondary{background:#eef2f7;color:#344054}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{border:1px solid var(--line);background:#f8fafc;border-radius:12px;padding:14px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:25px;letter-spacing:-.03em;margin-top:4px}
+.alert{border-radius:12px;padding:14px 16px;margin-top:14px}.alert.good{background:var(--green-bg);color:var(--green)}.alert.bad{background:var(--red-bg);color:var(--red)}.alert.warn{background:var(--amber-bg);color:var(--amber)}.alert strong{display:block;margin-bottom:4px}.alert ul{margin:6px 0 0;padding-left:20px}
+.details{font-size:13px;color:var(--muted);margin-top:12px}.legal{font-size:13px;color:#475467}.legal a{color:var(--blue)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px}
+@media(max-width:650px){.days{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.card{padding:16px}header{padding-bottom:48px}}
+@media print{body{background:#fff}header{background:#fff;color:#111;padding:12px}.brand,.intro{color:#444}main{margin:0 auto}.actions{display:none}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">Jornada Fácil</div>
+<h1>Calculadora de jornada de trabalho</h1>
+<p class="intro">Informe os horários de cada dia e veja o total trabalhado, a média semanal e os alertas de atenção.</p>
+</div></header>
+<main>
+<section class="card rule">
+<span class="badge" id="phase">REGRA DE 42 HORAS</span>
+<div><strong id="ruleHeading">Limite normal de 42 horas por semana</strong>
+<p id="ruleDescription">Vigência: 16/12/2026 a 15/12/2027. Dois dias de descanso semanal remunerado.</p></div>
+</section>
+
+<section class="card">
+<h2>1. Escolha sua escala</h2>
+<p class="sub">Selecione a escala praticada para montar os dias de lançamento.</p>
+<div class="scale-row">
+<label class="scale-option"><input type="radio" name="scale" value="5x2" checked><span><b>5x2</b><small>5 dias de trabalho e 2 de descanso</small></span></label>
+<label class="scale-option"><input type="radio" name="scale" value="6x2"><span><b>6x2</b><small>6 dias de trabalho e 2 de descanso (ciclo de 8 dias)</small></span></label>
+</div>
+<div id="scaleNote" class="details">Na escala 5x2, preencha os sete dias da semana. Deixe os dois dias de folga sem horários.</div>
+</section>
+
+<section class="card">
+<h2>2. Informe os horários</h2>
+<p class="sub">Preencha os quatro horários. O intervalo será descontado automaticamente do tempo trabalhado.</p>
+<div class="days" id="days"></div>
+<div class="actions">
+<button class="primary" id="calculate">Calcular jornada</button>
+<button class="secondary" id="clear" type="button">Limpar</button>
+<button class="secondary" id="print" type="button">Imprimir resultado</button>
+</div>
+</section>
+
+<section class="card" aria-live="polite">
+<h2>3. Resultado do cálculo</h2>
+<div class="metrics">
+<div class="metric"><span>Total trabalhado no período</span><strong id="total">0h00</strong></div>
+<div class="metric"><span>Média equivalente por semana</span><strong id="average">0h00</strong></div>
+<div class="metric"><span>Limite semanal de referência</span><strong id="limit">42h</strong></div>
+</div>
+<div class="alert warn" id="alert"><strong>Aguardando horários</strong>Preencha os horários e clique em “Calcular jornada”.</div>
+<div class="details" id="breakdown">O resumo diário aparecerá aqui.</div>
+</section>
+
+<section class="card legal">
+<strong>Atenção sobre a análise:</strong> o alerta é uma triagem informativa, não uma conclusão jurídica definitiva. A escala 6x2 tem ciclo de oito dias e não deve ser considerada automaticamente regular: a regra geral exige dois descansos remunerados por semana, e distribuições diferentes dependem das condições legais e de negociação coletiva. A calculadora sinaliza esse ponto. Horas extras, compensação, banco de horas e regras específicas da categoria também podem alterar a análise.
+<p>Referências oficiais:
+<a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/escala-5x2" target="_blank" rel="noopener">Ministério do Trabalho e Emprego — escala 5x2</a> ·
+<a href="https://www12.senado.leg.br/noticias/materias/2026/12/14/semana-de-42-horas-e-dois-dias-de-folga-comeca-a-valer-nesta-quarta-feira" target="_blank" rel="noopener">Senado — início da regra de 42 horas</a> ·
+<a href="https://www.stf.jus.br/" target="_blank" rel="noopener">STF</a>.
+</p>
+</section>
+</main>
+<footer>Jornada Fácil · Os horários são calculados localmente no seu navegador.</footer>
+<script>
+const DAYS_WEEK=['Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado','Domingo'];
+const LIMIT=(()=>{const d=new Date();return d>=new Date(2027,11,16)?40:(d>=new Date(2026,11,16)?42:44)})();
+document.getElementById('limit').textContent=LIMIT+'h';
+document.getElementById('phase').textContent=LIMIT===42?'REGRA DE 42 HORAS':LIMIT===40?'REGRA DE 40 HORAS':'REGRA ANTERIOR';
+document.getElementById('ruleHeading').textContent='Limite normal de '+LIMIT+' horas por semana';
+document.getElementById('ruleDescription').textContent=LIMIT===42?'Vigência: 16/12/2026 a 15/12/2027. Dois dias de descanso semanal remunerado.':LIMIT===40?'Vigência a partir de 16/12/2027. Dois dias de descanso semanal remunerado.':'Até 15/12/2026: limite geral de 44 horas semanais.';
+const daysEl=document.getElementById('days');
+let currentScale='5x2';
+function formatMinutes(n){let h=Math.floor(n/60),m=n%60;return h+'h'+String(m).padStart(2,'0');}
+function buildDays(){
+ daysEl.innerHTML='';
+ const names=currentScale==='5x2'?DAYS_WEEK:['Dia 1','Dia 2','Dia 3','Dia 4','Dia 5','Dia 6','Folga 1','Folga 2'];
+ names.forEach((name,i)=>{
+  const box=document.createElement('div');box.className='day';
+  box.innerHTML=`<div class="day-head"><strong>${name}</strong><span class="day-total" id="total${i}">0h00</span></div>
+  <div class="fields">
+   <div class="field"><label for="entry${i}">Hora de entrada</label><input type="time" id="entry${i}"></div>
+   <div class="field"><label for="lunch${i}">Saída para intervalo</label><input type="time" id="lunch${i}"></div>
+   <div class="field"><label for="return${i}">Volta do intervalo</label><input type="time" id="return${i}"></div>
+   <div class="field"><label for="finish${i}">Saída final</label><input type="time" id="finish${i}"></div>
+  </div>`;
+  daysEl.appendChild(box);
+ });
+}
+function selectedScale(){return document.querySelector('input[name="scale"]:checked').value;}
+document.querySelectorAll('input[name="scale"]').forEach(r=>r.addEventListener('change',()=>{
+ currentScale=selectedScale();buildDays();
+ document.getElementById('scaleNote').textContent=currentScale==='5x2'?
+ 'Na escala 5x2, preencha os dias trabalhados e deixe os dois dias de folga sem horários.':
+ 'Na escala 6x2, informe o ciclo completo de oito dias: seis dias trabalhados seguidos de duas folgas. O sistema calculará a média equivalente semanal e avisará sobre a necessidade de conferir a regra de descanso e eventual acordo coletivo.';
+ resetResults();
+}));
+function parseTime(v){if(!v)return null;const [h,m]=v.split(':').map(Number);return h*60+m;}
+function getDay(i){
+ const vals=['entry','lunch','return','finish'].map(p=>document.getElementById(p+i).value);
+ if(vals.every(v=>!v))return {off:true,minutes:0};
+ if(vals.some(v=>!v))return {error:'Preencha os quatro horários ou deixe o dia todo em branco.'};
+ let [entry,lunch,back,finish]=vals.map(parseTime);
+ // Ajusta horários que atravessam a meia-noite, mantendo a sequência dos eventos.
+ while(lunch<entry)lunch+=1440;
+ while(back<lunch)back+=1440;
+ while(finish<back)finish+=1440;
+ const first=lunch-entry,second=finish-back;
+ if(first<=0||second<=0)return {error:'Confira a ordem dos horários: entrada, intervalo, volta e saída final.'};
+ return {off:false,minutes:first+second,breakMinutes:back-lunch};
+}
+function resetResults(){
+ document.getElementById('total').textContent='0h00';
+ document.getElementById('average').textContent='0h00';
+ document.getElementById('alert').className='alert warn';
+ document.getElementById('alert').innerHTML='<strong>Aguardando horários</strong>Preencha os horários e clique em “Calcular jornada”.';
+ document.getElementById('breakdown').textContent='O resumo diário aparecerá aqui.';
+}
+function calculate(){
+ const count=currentScale==='5x2'?7:8;
+ let total=0,worked=0,off=0,errors=[],overDays=[],rows=[];
+ for(let i=0;i<count;i++){
+  const d=getDay(i),name=currentScale==='5x2'?DAYS_WEEK[i]:(i<6?'Dia '+(i+1):'Folga '+(i-5));
+  if(d.error){errors.push(name+': '+d.error);document.getElementById('total'+i).textContent='Conferir';continue;}
+  if(d.off){off++;document.getElementById('total'+i).textContent='Folga';continue;}
+  worked++;total+=d.minutes;document.getElementById('total'+i).textContent=formatMinutes(d.minutes);
+  rows.push(name+': '+formatMinutes(d.minutes));
+  if(d.minutes>480)overDays.push(name+' ('+formatMinutes(d.minutes)+')');
+ }
+ const avg=currentScale==='5x2'?total:Math.round(total*7/8);
+ const delta=avg-LIMIT*60;
+ document.getElementById('total').textContent=formatMinutes(total);
+ document.getElementById('average').textContent=formatMinutes(avg);
+ const alert=document.getElementById('alert');let msgs=[...errors];
+ if(currentScale==='5x2'&&off!==2)msgs.push('Na escala 5x2, foram identificados '+off+' dia(s) sem horário. Confira se há exatamente dois dias de descanso no período.');
+ if(currentScale==='6x2')msgs.push('A escala 6x2 não é automaticamente validada: confirme se a distribuição dos descansos atende à regra de dois repousos semanais e se existe instrumento coletivo autorizando a organização do ciclo.');
+ if(delta>0)msgs.push('A média calculada ultrapassa o limite normal em '+formatMinutes(delta)+'. Verifique horas extras, compensação, banco de horas e o regime aplicável.');
+ if(overDays.length)msgs.push('Dia(s) acima de 8 horas: '+overDays.join(', ')+'. Confira a regra aplicável à sua categoria e eventual compensação. Na fase de transição da escala 5x2, há orientação específica sobre distribuição de até 8h24 por dia em determinadas condições.');
+ if(worked===0)msgs.push('Nenhum dia com jornada válida foi informado.');
+ if(msgs.length){
+  alert.className='alert '+(delta>0||errors.length||overDays.length?'bad':'warn');
+  alert.innerHTML='<strong>'+(delta>0?'ALERTA: jornada acima do limite':errors.length?'Confira os horários informados':'Pontos de atenção da escala')+'</strong><ul>'+msgs.map(m=>'<li>'+m+'</li>').join('')+'</ul>';
+ }else{
+  alert.className='alert good';
+  alert.innerHTML='<strong>Sem excesso semanal identificado</strong>A média calculada não ultrapassou o limite de referência. Isso não substitui a conferência dos descansos e das regras da categoria.';
+ }
+ document.getElementById('breakdown').textContent=rows.length?rows.join(' · '):'Nenhum dia trabalhado válido.';
+}
+document.getElementById('calculate').addEventListener('click',calculate);
+document.getElementById('clear').addEventListener('click',()=>{buildDays();resetResults();});
+document.getElementById('print').addEventListener('click',()=>{calculate();window.print();});
+buildDays();
+</script>
+</body>
+</html>
