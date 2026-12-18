@@ -79,6 +79,27 @@
       .actions { display:grid; grid-template-columns:1fr; }
       .actions .btn { width:100%; min-height:48px; }
     }
+
+    .time-display { cursor:pointer; background:#fff; font-weight:700; color:var(--navy); }
+    .time-display:focus { outline:3px solid #bfdbfe; border-color:var(--blue); }
+    .clock-overlay { position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(8,20,38,.58); }
+    .clock-overlay.open { display:flex; }
+    .clock-dialog { width:min(360px,100%); background:#fff; border-radius:18px; padding:22px; box-shadow:0 18px 60px rgba(0,0,0,.25); text-align:center; }
+    .clock-dialog h3 { color:var(--navy); margin:0 0 5px; font-size:1.15rem; }
+    .clock-subtitle { margin:0 0 18px; color:var(--muted); font-size:.9rem; }
+    .clock-pickers { display:flex; align-items:center; justify-content:center; gap:12px; margin:12px 0 22px; }
+    .clock-unit { width:112px; padding:10px; background:#f1f5f9; border-radius:14px; }
+    .clock-unit button { width:100%; border:0; background:transparent; color:#2563eb; font-size:1.5rem; font-weight:700; cursor:pointer; padding:4px; }
+    .clock-number { display:block; color:var(--navy); font-size:2.5rem; line-height:1.2; font-weight:800; font-variant-numeric:tabular-nums; }
+    .clock-label { display:block; color:var(--muted); font-size:.75rem; font-weight:700; letter-spacing:.08em; margin-top:3px; }
+    .clock-colon { font-size:2rem; font-weight:800; color:var(--navy); }
+    .clock-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .clock-actions button { min-height:46px; border:0; border-radius:10px; font:inherit; font-weight:700; cursor:pointer; }
+    .clock-cancel { background:#e2e8f0; color:#334155; }
+    .clock-confirm { background:#2563eb; color:#fff; }
+    body.clock-open { overflow:hidden; }
+    @media(max-width:380px) { .clock-dialog { padding:18px; } .clock-unit { width:100px; } }
+
   </style>
 
   <!-- Mantenha este código somente se o site estiver cadastrado nesta conta do AdSense. -->
@@ -115,10 +136,10 @@
     <p class="lead">Informe entrada, início e fim do intervalo e saída. O intervalo informado será descontado do tempo total.</p>
     <div class="card">
       <div class="fields">
-        <div class="field"><label for="entrada">Hora de entrada</label><input id="entrada" type="text" inputmode="numeric" autocomplete="off" placeholder="08:00" value="08:00" maxlength="5" pattern="[0-2][0-9]:[0-5][0-9]" aria-describedby="hora-ajuda" required></div>
-        <div class="field"><label for="saidaIntervalo">Saída para intervalo</label><input id="saidaIntervalo" type="text" inputmode="numeric" autocomplete="off" placeholder="12:00" value="12:00" maxlength="5" pattern="[0-2][0-9]:[0-5][0-9]" aria-describedby="hora-ajuda" required></div>
-        <div class="field"><label for="voltaIntervalo">Volta do intervalo</label><input id="voltaIntervalo" type="text" inputmode="numeric" autocomplete="off" placeholder="13:00" value="13:00" maxlength="5" pattern="[0-2][0-9]:[0-5][0-9]" aria-describedby="hora-ajuda" required></div>
-        <div class="field"><label for="saida">Hora de saída</label><input id="saida" type="text" inputmode="numeric" autocomplete="off" placeholder="17:00" value="17:00" maxlength="5" pattern="[0-2][0-9]:[0-5][0-9]" aria-describedby="hora-ajuda" required></div>
+        <div class="field"><label for="entrada">Hora de entrada</label><input id="entrada" type="text" inputmode="none" readonly class="time-display" value="08:00" aria-describedby="hora-ajuda" aria-label="Selecionar horário: entrada" required></div>
+        <div class="field"><label for="saidaIntervalo">Saída para intervalo</label><input id="saidaIntervalo" type="text" inputmode="none" readonly class="time-display" value="12:00" aria-describedby="hora-ajuda" aria-label="Selecionar horário: saidaIntervalo" required></div>
+        <div class="field"><label for="voltaIntervalo">Volta do intervalo</label><input id="voltaIntervalo" type="text" inputmode="none" readonly class="time-display" value="13:00" aria-describedby="hora-ajuda" aria-label="Selecionar horário: voltaIntervalo" required></div>
+        <div class="field"><label for="saida">Hora de saída</label><input id="saida" type="text" inputmode="none" readonly class="time-display" value="17:00" aria-describedby="hora-ajuda" aria-label="Selecionar horário: saida" required></div>
         <div class="field">
           <label for="escala">Escala de trabalho</label>
           <select id="escala">
@@ -142,7 +163,7 @@
           <input id="customHours" type="number" min="1" max="168" value="42" step="0.25">
         </div>
       </div>
-      <p class="hint" id="hora-ajuda">Digite o horário no formato HH:MM, por exemplo 08:00. Não será aberto o relógio do Android.</p>
+      <p class="hint" id="hora-ajuda">Toque em um campo de horário para abrir o seletor do Jornada Fácil.</p>
       <div class="actions">
         <button class="btn" id="calcular" type="button">Calcular jornada</button>
         <button class="btn" id="limpar" type="button" style="background:#475569">Limpar</button>
@@ -233,152 +254,4 @@
   <section class="section" id="contato"><h2 class="section-title">Contato</h2><div class="card"><p>Encontrou um erro ou deseja enviar uma sugestão?</p><p>Entre em contato: <strong>SUBSTITUA-PELO-SEU-EMAIL@EXEMPLO.COM</strong>.</p><p class="legal-note">Antes de publicar, coloque um endereço de e-mail real e monitorado.</p></div></section>
 
   <section class="section" id="privacidade"><h2 class="section-title">Política de privacidade</h2><div class="card">
-    <p><strong>Última atualização: 18/12/2026.</strong></p>
-    <p>Os horários informados na calculadora são processados localmente no navegador por este código e não são enviados a um servidor pelo próprio cálculo.</p>
-    <p>O site pode utilizar serviços de terceiros, como publicidade e medição de audiência, caso sejam configurados. Esses serviços podem usar cookies ou tecnologias semelhantes conforme suas próprias políticas e as escolhas de consentimento do visitante.</p>
-    <p>Se o Google AdSense estiver ativo, o Google e seus parceiros poderão usar cookies ou identificadores para exibir, medir e personalizar anúncios, conforme as configurações disponíveis e a legislação aplicável. Esta política deve ser revisada para refletir todos os serviços efetivamente instalados no site.</p>
-  </div></section>
-
-  <section class="section" id="termos"><h2 class="section-title">Termos de uso</h2><div class="card">
-    <p><strong>Última atualização: 18/12/2026.</strong></p>
-    <p>Ao utilizar o Jornada Fácil, o visitante concorda em usar a calculadora e os conteúdos de forma responsável. A ferramenta fornece estimativas matemáticas com base nos horários e parâmetros informados.</p>
-    <p>Os resultados não constituem parecer jurídico, cálculo oficial de folha de pagamento ou confirmação de conformidade de uma escala. A aplicação das normas depende das circunstâncias concretas, da legislação vigente, do contrato e dos instrumentos coletivos.</p>
-    <p>O conteúdo pode ser atualizado ou corrigido. Consulte fontes oficiais antes de tomar decisões relacionadas a direitos ou obrigações trabalhistas.</p>
-  </div></section>
-</main>
-
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div><h3>Jornada Fácil</h3><p>Ferramenta de apoio para calcular horários e consultar informações educativas sobre jornada de trabalho.</p></div>
-      <div><h3>Navegação</h3><div class="footer-links"><a href="#calculadora">Calculadora</a><a href="#escalas">Escalas</a><a href="#horas-extras">Horas extras</a><a href="#faq">Perguntas frequentes</a></div></div>
-      <div><h3>Institucional</h3><div class="footer-links"><a href="#sobre">Sobre nós</a><a href="#contato">Contato</a><a href="#privacidade">Privacidade</a><a href="#termos">Termos de uso</a></div></div>
-    </div>
-    <div class="copyright">© 2026 Jornada Fácil. Todos os direitos reservados.</div>
-  </div>
-</footer>
-
-<script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const ids = ['entrada','saidaIntervalo','voltaIntervalo','saida'];
-  const result = $('resultado');
-
-  const minutes = value => {
-    const match = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec((value || '').trim());
-    if (!match) return null;
-    return Number(match[1]) * 60 + Number(match[2]);
-  };
-
-  // Insere os dois-pontos automaticamente quando a pessoa digita quatro números.
-  ids.forEach(id => {
-    const input = $(id);
-    input.addEventListener('input', () => {
-      const digits = input.value.replace(/\D/g, '').slice(0, 4);
-      if (digits.length > 2) {
-        input.value = digits.slice(0, 2) + ':' + digits.slice(2);
-      } else {
-        input.value = digits;
-      }
-    });
-  });
-
-  const fmt = total => {
-    const h = Math.floor(total / 60);
-    const m = total % 60;
-    return `${h}h ${String(m).padStart(2,'0')}min`;
-  };
-
-  const showError = message => {
-    result.classList.add('show');
-    result.innerHTML = `<strong>Confira os horários informados.</strong><p>${message}</p>`;
-  };
-
-  $('limite').addEventListener('change', () => {
-    $('customWrap').classList.toggle('hidden', $('limite').value !== 'custom');
-  });
-
-  $('calcular').addEventListener('click', () => {
-    const values = ids.map(id => minutes($(id).value));
-    if (values.some(v => v === null)) {
-      showError('Preencha os quatro campos com horários válidos.');
-      return;
-    }
-
-    // Converte os horários em uma linha do tempo, permitindo expediente noturno.
-    const timeline = [values[0]];
-    for (let i = 1; i < values.length; i++) {
-      let next = values[i];
-      while (next <= timeline[i - 1]) next += 1440;
-      timeline.push(next);
-    }
-
-    const [start, breakStart, breakEnd, end] = timeline;
-    const firstPeriod = breakStart - start;
-    const breakPeriod = breakEnd - breakStart;
-    const secondPeriod = end - breakEnd;
-    const daily = firstPeriod + secondPeriod;
-
-    if (firstPeriod <= 0 || breakPeriod <= 0 || secondPeriod <= 0 || daily > 20 * 60) {
-      showError('A sequência informada é inválida ou ultrapassa 20 horas trabalhadas. Confira a entrada, o intervalo e a saída.');
-      return;
-    }
-
-    const scale = Number($('escala').value);
-    const weeklyAverage = scale === 5 ? daily * 5 : daily * 6 * 7 / 8;
-    const cycleTotal = daily * (scale === 5 ? 5 : 6);
-
-    let reference;
-    if ($('limite').value === 'custom') {
-      const custom = Number($('customHours').value);
-      if (!Number.isFinite(custom) || custom <= 0 || custom > 168) {
-        showError('Informe uma referência válida, maior que zero e de até 168 horas.');
-        return;
-      }
-      reference = custom * 60;
-    } else {
-      reference = Number($('limite').value) * 60;
-    }
-
-    const delta = Math.round(weeklyAverage - reference);
-    const above = delta > 0;
-    const comparison = above
-      ? `A média calculada fica ${fmt(delta)} acima da referência escolhida.`
-      : delta < 0
-        ? `A média calculada fica ${fmt(Math.abs(delta))} abaixo da referência escolhida.`
-        : 'A média calculada é igual à referência escolhida.';
-
-    result.classList.add('show');
-    result.innerHTML = `
-      <strong>Resultado da sua jornada</strong>
-      <div class="comparison ${above ? 'above' : 'below'}">
-        <strong>${above ? 'Atenção à comparação:' : 'Comparação com a referência:'}</strong>
-        <p>${comparison}</p>
-        <p>Esta comparação é matemática. Ultrapassar a referência escolhida não significa, isoladamente, que houve infração ou que todas as horas sejam automaticamente extras.</p>
-      </div>
-      <div class="result-grid">
-        <div class="metric"><small>Horas trabalhadas por dia</small><b>${fmt(daily)}</b></div>
-        <div class="metric"><small>Intervalo informado</small><b>${fmt(breakPeriod)}</b></div>
-        <div class="metric"><small>Média semanal estimada</small><b>${fmt(Math.round(weeklyAverage))}</b></div>
-      </div>
-      <p><strong>Tempo trabalhado no ciclo informado:</strong> ${fmt(cycleTotal)} ${
-        scale === 6 ? 'em seis dias de trabalho no ciclo de oito dias.' : 'em cinco dias de trabalho considerados na semana.'
-      }</p>
-      <div class="notice"><strong>Importante:</strong> a média pressupõe que todos os dias trabalhados tenham a mesma duração. A escala, os descansos, os limites diários e semanais, o contrato e a convenção coletiva precisam ser analisados em conjunto. A referência selecionada não é, por si só, um limite legal universal.</div>
-    `;
-    result.scrollIntoView({behavior:'smooth', block:'nearest'});
-  });
-
-  $('limpar').addEventListener('click', () => {
-    ids.forEach(id => $(id).value = '');
-    $('escala').value = '5';
-    $('limite').value = '42';
-    $('customHours').value = '42';
-    $('customWrap').classList.add('hidden');
-    result.classList.remove('show');
-    result.innerHTML = '';
-  });
-})();
-</script>
-</body>
-</html>
+    <p><strong>Última atualização: 18/12/2026.</
