@@ -1,564 +1,97 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10233f">
-  <meta name="description" content="Jornada Fácil: calculadora de jornada de trabalho, escalas, horas trabalhadas, intervalos e conteúdos educativos sobre direitos trabalhistas.">
+  <meta name="description" content="Jornada Fácil: calculadora gratuita de jornada de trabalho, escalas, intervalos e horas extras.">
   <meta name="robots" content="index,follow">
   <title>Jornada Fácil | Calculadora de Jornada de Trabalho</title>
 
   <style>
     :root {
-      --navy: #10233f;
-      --blue: #2563eb;
-      --cyan: #0ea5e9;
-      --ink: #172033;
-      --muted: #64748b;
-      --bg: #f3f6fb;
-      --line: #e2e8f0;
-      --white: #fff;
-      --green: #15803d;
-      --amber: #a16207;
-      --red: #b91c1c;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 16px/1.65 Arial, Helvetica, sans-serif;
-    }
-
-    a {
-      color: var(--blue);
-    }
-
-    .wrap {
-      width: min(1120px, 92%);
-      margin: auto;
-    }
-
-    .topbar {
-      background: var(--navy);
-      color: #fff;
-    }
-
-    .topbar-inner {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: #fff;
-      text-decoration: none;
-      letter-spacing: -.4px;
-    }
-
-    .brand span {
-      color: #60c5ff;
-    }
-
-    .nav {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .nav a {
-      color: #e7efff;
-      text-decoration: none;
-      font-size: .92rem;
-    }
-
-    .nav a:hover {
-      text-decoration: underline;
-    }
-
-    .hero {
-      background: linear-gradient(120deg, #10233f, #17477c);
-      color: white;
-      padding: 58px 0 52px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.12;
-      margin: 0 0 15px;
-      max-width: 760px;
-    }
-
-    .hero p {
-      max-width: 720px;
-      color: #d9e8fa;
-      margin: 0;
-      font-size: 1.08rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 24px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 11px 18px;
-      border-radius: 10px;
-      background: var(--blue);
-      color: #fff;
-      text-decoration: none;
-      border: 0;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn.light {
-      background: #fff;
-      color: var(--navy);
-    }
-
-    .btn:hover {
-      filter: brightness(.95);
-    }
-
-    main {
-      padding: 30px 0 60px;
-    }
-
-    .section {
-      margin: 28px 0;
-      scroll-margin-top: 20px;
-    }
-
-    .section-title {
-      font-size: 1.8rem;
-      line-height: 1.2;
-      margin: 0 0 8px;
-      color: var(--navy);
-    }
-
-    .lead {
-      color: var(--muted);
-      margin: 0 0 20px;
-    }
-
-    .card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 5px 20px rgba(15,35,65,.045);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .fields {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .field {
-      min-width: 0;
-    }
-
-    .field label {
-      display: block;
-      font-weight: 700;
-      font-size: .92rem;
-      margin-bottom: 6px;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      padding: 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      font: inherit;
-      background: #fff;
-      color: var(--ink);
-    }
-
-    /* CAMPOS DE HORÁRIO */
-    .field input[type="time"] {
-      width: 100%;
-      min-width: 0;
-      min-height: 50px;
-      padding: 10px 12px;
-      font-size: 16px;
-      line-height: 1.3;
-      appearance: auto;
-      -webkit-appearance: auto;
-      color-scheme: light;
-      touch-action: manipulation;
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      outline: 3px solid #bfdbfe;
-      border-color: var(--blue);
-    }
-
-    .hint {
-      font-size: .86rem;
-      color: var(--muted);
-      margin: 6px 0 0;
-    }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-
-    .actions .btn {
-      flex: 1 1 150px;
-      text-align: center;
-    }
-
-    .result {
-      margin-top: 20px;
-      padding: 18px;
-      border-radius: 12px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      display: none;
-    }
-
-    .result.show {
-      display: block;
-    }
-
-    .result strong {
-      color: var(--navy);
-    }
-
-    .threshold-alert {
-      margin: 18px 0;
-      padding: 18px;
-      border: 2px solid #dc2626;
-      border-left: 7px solid #dc2626;
-      border-radius: 12px;
-      background: #fef2f2;
-      color: #7f1d1d;
-    }
-
-    .threshold-alert h3 {
-      margin: 0 0 8px;
-      color: #b91c1c;
-      font-size: 1.08rem;
-    }
-
-    .threshold-alert .alert-total {
-      display: block;
-      font-size: 1.8rem;
-      font-weight: 800;
-      line-height: 1.25;
-      margin: 6px 0;
-    }
-
-    .threshold-alert p {
-      margin: 5px 0;
-    }
-
-    .within-limit {
-      margin: 18px 0;
-      padding: 14px 16px;
-      border: 1px solid #86efac;
-      border-left: 5px solid #16a34a;
-      border-radius: 10px;
-      background: #f0fdf4;
-      color: #166534;
-    }
-
-    .within-limit strong {
-      color: #166534;
-    }
-
-    .result-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .metric {
-      background: #fff;
-      border: 1px solid #dbeafe;
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .metric small {
-      display: block;
-      color: var(--muted);
-    }
-
-    .metric b {
-      font-size: 1.3rem;
-      color: var(--navy);
-    }
-
-    .notice {
-      border-left: 4px solid #eab308;
-      background: #fffbeb;
-      padding: 14px 16px;
-      border-radius: 8px;
-      color: #713f12;
-      margin-top: 16px;
-    }
-
-    .legal-note {
-      font-size: .9rem;
-      color: var(--muted);
-    }
-
-    article h3,
-    .card h3 {
-      color: var(--navy);
-      margin: 0 0 8px;
-    }
-
-    article p {
-      margin: 0 0 12px;
-    }
-
-    article ul {
-      padding-left: 22px;
-    }
-
-    .article-card {
-      margin: 14px 0;
-    }
-
-    .article-card p:last-child {
-      margin-bottom: 0;
-    }
-
-    .faq details {
-      padding: 15px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .faq summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .faq details p {
-      margin: 10px 0 0;
-      color: #475569;
-    }
-
-    .pill {
-      display: inline-block;
-      background: #eaf2ff;
-      color: #1d4ed8;
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: .78rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .ad-slot {
-      min-height: 90px;
-      border: 1px dashed #cbd5e1;
-      border-radius: 12px;
-      background: #f8fafc;
-      color: #94a3b8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      margin: 24px 0;
-      padding: 12px;
-      font-size: .85rem;
-    }
-
-    .footer {
-      background: #0b1930;
-      color: #dbeafe;
-      padding: 34px 0;
-    }
-
-    .footer a {
-      color: #bfdbfe;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 24px;
-    }
-
-    .footer h3 {
-      color: #fff;
-      margin-top: 0;
-    }
-
-    .footer-links {
-      display: grid;
-      gap: 7px;
-    }
-
-    .copyright {
-      border-top: 1px solid #29405f;
-      margin-top: 24px;
-      padding-top: 16px;
-      font-size: .88rem;
-      color: #a9bdd8;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    /* AJUSTE ESPECIAL PARA CELULARES */
-    @media (max-width: 760px) {
-      .wrap {
-        width: 92%;
-      }
-
-      .topbar-inner {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 16px 0;
-        gap: 12px;
-      }
-
-      .nav {
-        gap: 10px 14px;
-      }
-
-      .hero {
-        padding: 42px 0;
-      }
-
-      .grid,
-      .fields,
-      .footer-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .fields {
-        gap: 12px;
-      }
-
-      .field {
-        width: 100%;
-        min-width: 0;
-      }
-
-      .field label {
-        margin-bottom: 5px;
-      }
-
-      .field input[type="time"] {
-        width: 100%;
-        height: 50px;
-        min-height: 50px;
-        padding: 8px 10px;
-        font-size: 16px;
-        margin: 0;
-      }
-
-      .field select,
-      .field input[type="number"] {
-        width: 100%;
-        min-height: 48px;
-      }
-
-      .actions {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .actions .btn {
-        width: 100%;
-        min-height: 48px;
-      }
-
-      .result-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .card {
-        padding: 18px;
-      }
-
-      .section-title {
-        font-size: 1.55rem;
-      }
-
-      .metric b {
-        font-size: 1.2rem;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .nav {
-        gap: 8px 11px;
-      }
-
-      .nav a {
-        font-size: .85rem;
-      }
-
-      .hero h1 {
-        font-size: 1.9rem;
-      }
-
-      .field input[type="time"] {
-        padding: 7px 8px;
-      }
+      --navy:#10233f; --blue:#2563eb; --ink:#172033; --muted:#64748b;
+      --bg:#f3f6fb; --line:#e2e8f0; --white:#fff; --green:#166534;
+      --amber:#854d0e; --red:#991b1b;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 Arial,Helvetica,sans-serif; }
+    a { color:var(--blue); }
+    .wrap { width:min(1120px,92%); margin:auto; }
+    .topbar { background:var(--navy); color:#fff; }
+    .topbar-inner { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { color:#fff; text-decoration:none; font-size:1.35rem; font-weight:800; }
+    .brand span { color:#60c5ff; }
+    .nav { display:flex; flex-wrap:wrap; gap:10px 18px; }
+    .nav a { color:#e7efff; text-decoration:none; font-size:.92rem; }
+    .hero { color:#fff; background:linear-gradient(120deg,#10233f,#17477c); padding:58px 0 52px; }
+    .hero h1 { max-width:760px; margin:0 0 15px; font-size:clamp(2rem,5vw,3.2rem); line-height:1.12; }
+    .hero p { max-width:720px; color:#d9e8fa; margin:0; font-size:1.08rem; }
+    .hero-actions,.actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
+    .btn { display:inline-block; border:0; border-radius:10px; padding:12px 18px; background:var(--blue); color:#fff; text-decoration:none; font-weight:700; cursor:pointer; font:inherit; }
+    .btn.light { background:#fff; color:var(--navy); }
+    main { padding:30px 0 60px; }
+    .section { margin:28px 0; scroll-margin-top:20px; }
+    .section-title { color:var(--navy); font-size:1.8rem; line-height:1.2; margin:0 0 8px; }
+    .lead { color:var(--muted); margin:0 0 20px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; box-shadow:0 5px 20px rgba(15,35,65,.045); }
+    .grid,.fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .field { min-width:0; }
+    .field label { display:block; margin-bottom:6px; font-weight:700; font-size:.92rem; }
+    .field input,.field select { display:block; width:100%; min-width:0; min-height:50px; padding:10px 12px; border:1px solid #cbd5e1; border-radius:9px; background:#fff; color:var(--ink); font:inherit; }
+    .field input[type="time"] { appearance:auto; -webkit-appearance:auto; color-scheme:light; font-size:16px; touch-action:manipulation; }
+    .field input:focus,.field select:focus { outline:3px solid #bfdbfe; border-color:var(--blue); }
+    .hint,.legal-note { color:var(--muted); font-size:.88rem; }
+    .hint { margin:6px 0 0; }
+    .actions .btn { flex:1 1 150px; text-align:center; }
+    .result { display:none; margin-top:20px; padding:18px; border:1px solid #bfdbfe; border-radius:12px; background:#eff6ff; }
+    .result.show { display:block; }
+    .result-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:14px 0; }
+    .metric { padding:12px; border:1px solid #dbeafe; border-radius:10px; background:#fff; }
+    .metric small { display:block; color:var(--muted); }
+    .metric b { color:var(--navy); font-size:1.2rem; }
+    .notice { margin-top:16px; padding:14px 16px; border-left:4px solid #eab308; border-radius:8px; background:#fffbeb; color:#713f12; }
+    .comparison { margin:14px 0; padding:14px 16px; border-radius:10px; background:#fff; border:1px solid #cbd5e1; }
+    .comparison.above { border-left:5px solid #dc2626; }
+    .comparison.below { border-left:5px solid #16a34a; }
+    .pill { display:inline-block; margin-bottom:10px; padding:4px 10px; border-radius:99px; background:#eaf2ff; color:#1d4ed8; font-size:.78rem; font-weight:700; }
+    article h3,.card h3 { color:var(--navy); margin:0 0 8px; }
+    article p { margin:0 0 12px; }
+    .article-card { margin:14px 0; }
+    .faq details { padding:15px 0; border-bottom:1px solid var(--line); }
+    .faq summary { color:var(--navy); font-weight:700; cursor:pointer; }
+    .faq details p { margin:10px 0 0; color:#475569; }
+    .footer { background:#0b1930; color:#dbeafe; padding:34px 0; }
+    .footer a { color:#bfdbfe; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:24px; }
+    .footer h3 { color:#fff; margin-top:0; }
+    .footer-links { display:grid; gap:7px; }
+    .copyright { border-top:1px solid #29405f; margin-top:24px; padding-top:16px; color:#a9bdd8; font-size:.88rem; }
+    .hidden { display:none; }
+    @media(max-width:760px) {
+      .topbar-inner { align-items:flex-start; flex-direction:column; padding:16px 0; gap:12px; }
+      .hero { padding:42px 0; }
+      .grid,.fields,.footer-grid { grid-template-columns:minmax(0,1fr); }
+      .card { padding:18px; }
+      .section-title { font-size:1.55rem; }
+      .result-grid { grid-template-columns:1fr; }
+      .actions { display:grid; grid-template-columns:1fr; }
+      .actions .btn { width:100%; min-height:48px; }
     }
   </style>
 
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7094301464664399"
-    crossorigin="anonymous"></script>
+  <!-- Mantenha este código somente se o site estiver cadastrado nesta conta do AdSense. -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7094301464664399" crossorigin="anonymous"></script>
 </head>
 
 <body>
-
 <header class="topbar">
   <div class="wrap topbar-inner">
     <a class="brand" href="#inicio">Jornada <span>Fácil</span></a>
-
     <nav class="nav" aria-label="Navegação principal">
-      <a href="#calculadora">Calculadora</a>
-      <a href="#escalas">Escalas</a>
-      <a href="#horas-extras">Horas extras</a>
-      <a href="#intervalos">Intervalos</a>
+      <a href="#calculadora">Calculadora</a><a href="#escalas">Escalas</a>
+      <a href="#horas-extras">Horas extras</a><a href="#intervalos">Intervalos</a>
       <a href="#faq">Dúvidas</a>
     </nav>
   </div>
@@ -567,14 +100,8 @@
 <section class="hero" id="inicio">
   <div class="wrap">
     <span class="pill">Ferramenta gratuita</span>
-
     <h1>Entenda e calcule sua jornada de trabalho</h1>
-
-    <p>
-      Informe seus horários, confira o total trabalhado e consulte materiais
-      educativos sobre escalas, intervalos, horas extras e organização da jornada.
-    </p>
-
+    <p>Informe seus horários, confira o tempo trabalhado e consulte conteúdos educativos sobre escalas, intervalos e horas extras.</p>
     <div class="hero-actions">
       <a class="btn light" href="#calculadora">Calcular minha jornada</a>
       <a class="btn" href="#guias">Acessar os guias</a>
@@ -583,807 +110,261 @@
 </section>
 
 <main class="wrap">
-
   <section class="section" id="calculadora">
     <h2 class="section-title">Calculadora de jornada de trabalho</h2>
-
-    <p class="lead">
-      Preencha os quatro horários para calcular o período efetivamente
-      trabalhado, descontando o intervalo informado.
-    </p>
-
+    <p class="lead">Informe entrada, início e fim do intervalo e saída. O intervalo informado será descontado do tempo total.</p>
     <div class="card">
-
       <div class="fields">
-
-        <div class="field">
-          <label for="entrada">Hora de entrada</label>
-          <input id="entrada" type="time" value="08:00" required>
-        </div>
-
-        <div class="field">
-          <label for="saidaIntervalo">Saída para intervalo</label>
-          <input id="saidaIntervalo" type="time" value="12:00" required>
-        </div>
-
-        <div class="field">
-          <label for="voltaIntervalo">Volta do intervalo</label>
-          <input id="voltaIntervalo" type="time" value="13:00" required>
-        </div>
-
-        <div class="field">
-          <label for="saida">Hora de saída</label>
-          <input id="saida" type="time" value="17:00" required>
-        </div>
-
+        <div class="field"><label for="entrada">Hora de entrada</label><input id="entrada" type="time" value="08:00" required></div>
+        <div class="field"><label for="saidaIntervalo">Saída para intervalo</label><input id="saidaIntervalo" type="time" value="12:00" required></div>
+        <div class="field"><label for="voltaIntervalo">Volta do intervalo</label><input id="voltaIntervalo" type="time" value="13:00" required></div>
+        <div class="field"><label for="saida">Hora de saída</label><input id="saida" type="time" value="17:00" required></div>
         <div class="field">
           <label for="escala">Escala de trabalho</label>
-
           <select id="escala">
-            <option value="5">5x2 — 5 dias de trabalho e 2 de descanso</option>
-            <option value="6">6x2 — ciclo de 6 dias de trabalho e 2 de descanso</option>
+            <option value="5">5x2 — cinco dias de trabalho e dois de descanso</option>
+            <option value="6">6x2 — seis dias de trabalho e dois de descanso</option>
           </select>
-
-          <p class="hint">
-            A escala 6x2 é um ciclo de oito dias; confira a compatibilidade
-            com as regras aplicáveis ao seu contrato.
-          </p>
+          <p class="hint">A escala 6x2 é um ciclo de oito dias, não uma semana fixa de sete dias.</p>
         </div>
-
         <div class="field">
           <label for="limite">Referência semanal para comparação</label>
-
           <select id="limite">
-            <option value="42" selected>42 horas</option>
             <option value="40">40 horas</option>
+            <option value="42" selected>42 horas</option>
             <option value="44">44 horas</option>
             <option value="custom">Personalizar</option>
           </select>
+          <p class="hint">Escolha a referência que deseja comparar. Ela não representa, por si só, um limite legal universal.</p>
         </div>
-
         <div class="field hidden" id="customWrap">
-          <label for="customHours">Limite personalizado (horas)</label>
-          <input id="customHours" type="number" min="1" max="168" value="42">
+          <label for="customHours">Referência personalizada (horas por semana)</label>
+          <input id="customHours" type="number" min="1" max="168" value="42" step="0.25">
         </div>
-
       </div>
-
       <div class="actions">
         <button class="btn" id="calcular" type="button">Calcular jornada</button>
-        <button class="btn" id="limpar" type="button" style="background:#475569">
-          Limpar
-        </button>
+        <button class="btn" id="limpar" type="button" style="background:#475569">Limpar</button>
       </div>
-
       <div class="result" id="resultado" aria-live="polite"></div>
-
-      <p class="legal-note">
-        Resultado estimativo. A ferramenta não substitui o controle oficial
-        de ponto, a análise do contrato, a convenção coletiva ou a orientação profissional.
-      </p>
-
+      <p class="legal-note">Resultado estimativo. A ferramenta não substitui o controle oficial de ponto nem a análise do contrato, da legislação e da convenção coletiva aplicável.</p>
     </div>
   </section>
 
   <section class="section" id="escalas">
-
     <h2 class="section-title">Entenda as escalas de trabalho</h2>
-
-    <p class="lead">
-      A escala define como os dias de trabalho e descanso são distribuídos.
-      O nome da escala, sozinho, não informa toda a jornada: também é necessário
-      observar os horários, a carga horária e as normas aplicáveis.
-    </p>
-
+    <p class="lead">O nome da escala não basta para avaliar a jornada: é necessário considerar horários, descansos e regras aplicáveis.</p>
     <div class="grid">
-
-      <article class="card article-card">
-        <span class="pill">Organização semanal</span>
-
-        <h3>O que é a escala 5x2?</h3>
-
-        <p>
-          Na escala 5x2, a pessoa trabalha cinco dias e descansa dois.
-          Os dias de folga podem variar conforme a atividade e a organização
-          do empregador, respeitadas as regras legais e coletivas aplicáveis.
-        </p>
-
-        <p>
-          Para compreender a carga horária, some as horas efetivamente
-          trabalhadas em cada dia. O intervalo não trabalhado deve ser
-          considerado conforme sua natureza e as regras do vínculo.
-        </p>
-      </article>
-
-      <article class="card article-card">
-        <span class="pill">Ciclo de oito dias</span>
-
-        <h3>Como funciona a escala 6x2?</h3>
-
-        <p>
-          A escala 6x2 organiza seis dias de trabalho seguidos por dois dias
-          de descanso, formando um ciclo de oito dias. Por isso, ela não
-          corresponde a uma semana fixa de sete dias.
-        </p>
-
-        <p>
-          É importante verificar a legislação vigente, o contrato e a
-          convenção coletiva antes de concluir se determinada escala pode
-          ser aplicada. A calculadora apresenta uma estimativa matemática,
-          não uma autorização jurídica.
-        </p>
-      </article>
-
+      <article class="card article-card"><span class="pill">Organização semanal</span><h3>O que é a escala 5x2?</h3><p>Na escala 5x2, a pessoa trabalha cinco dias e descansa dois. Os dias de folga podem variar conforme a organização do trabalho, respeitadas as regras legais e coletivas aplicáveis.</p><p>Para calcular a carga horária, some o tempo efetivamente trabalhado nos dias do período considerado. O intervalo não trabalhado deve ser tratado conforme sua natureza e as regras do vínculo.</p></article>
+      <article class="card article-card"><span class="pill">Ciclo de oito dias</span><h3>Como funciona a escala 6x2?</h3><p>A escala 6x2 organiza seis dias de trabalho seguidos por dois dias de descanso, formando um ciclo de oito dias. A média semanal da calculadora é apenas uma equivalência matemática.</p><p>A regularidade da escala depende da legislação vigente, do contrato e das normas coletivas. O cálculo não constitui autorização jurídica.</p></article>
     </div>
   </section>
 
   <section class="section" id="horas-extras">
-
     <h2 class="section-title">Horas extras: conceitos básicos</h2>
-
     <article class="card article-card">
-
       <h3>O que são horas extras?</h3>
-
-      <p>
-        Horas extras são, em termos gerais, aquelas trabalhadas além da
-        jornada normal aplicável ao empregado. A identificação depende
-        do limite diário e semanal, do contrato e das regras específicas
-        da categoria.
-      </p>
-
+      <p>Em termos gerais, são horas trabalhadas além da jornada normal aplicável ao empregado. A identificação depende dos limites diários e semanais, do contrato e das regras específicas da categoria.</p>
       <h3>Como entender o adicional?</h3>
-
-      <p>
-        A Constituição prevê remuneração do serviço extraordinário
-        superior, no mínimo, em 50% à hora normal, sem prejuízo de condições
-        mais favoráveis ou regras específicas válidas. O cálculo concreto
-        pode depender de divisor, adicionais, jornada e instrumentos coletivos.
-      </p>
-
+      <p>A Constituição Federal prevê remuneração do serviço extraordinário superior, no mínimo, em 50% à hora normal, sem prejuízo de condições mais favoráveis e regras específicas válidas. O cálculo concreto pode depender de divisor, adicionais, jornada e instrumentos coletivos.</p>
       <h3>Por que registrar os horários?</h3>
-
-      <p>
-        Manter registros corretos de entrada, saída e intervalos ajuda
-        o trabalhador a conferir os apontamentos e esclarecer diferenças.
-        Guarde documentos e demonstrativos relacionados à jornada.
-      </p>
-
+      <p>Registros de entrada, saída e intervalos ajudam a conferir os apontamentos. Guarde documentos e demonstrativos relacionados à jornada.</p>
     </article>
   </section>
 
   <section class="section" id="intervalos">
-
     <h2 class="section-title">Intervalo durante a jornada</h2>
-
     <article class="card article-card">
-
       <h3>Por que o intervalo é importante?</h3>
-
-      <p>
-        O intervalo intrajornada é o período destinado ao repouso ou à
-        alimentação durante o expediente. Sua duração e condições dependem
-        da duração do trabalho e das normas legais ou coletivas aplicáveis.
-      </p>
-
-      <p>
-        Na calculadora, informe a hora em que o intervalo começa e a hora
-        em que termina. O sistema desconta esse período do tempo total
-        entre a entrada e a saída.
-      </p>
-
-      <p>
-        Se houver mais de um intervalo, jornada dividida ou trabalho que
-        atravesse vários dias, o resultado simples pode não representar
-        toda a situação. Nesses casos, faça uma conferência específica.
-      </p>
-
+      <p>O intervalo intrajornada é destinado ao repouso ou à alimentação durante o expediente. Sua duração e suas condições dependem da duração do trabalho e das normas legais ou coletivas aplicáveis.</p>
+      <p>Na calculadora, informe quando o intervalo começa e termina. O sistema desconta esse período do tempo entre a entrada e a saída.</p>
+      <p>Se houver mais de um intervalo, jornada dividida ou trabalho que atravesse vários dias, o resultado simples pode não representar toda a situação.</p>
     </article>
   </section>
 
   <section class="section" id="banco-horas">
-
     <h2 class="section-title">Banco de horas e compensação</h2>
-
     <article class="card article-card">
-
       <h3>O que é banco de horas?</h3>
-
-      <p>
-        O banco de horas é uma forma de compensação de tempo trabalhado,
-        em que horas excedentes podem ser compensadas com redução de jornada
-        ou folgas, observados os requisitos legais e o instrumento que
-        instituiu o regime.
-      </p>
-
-      <p>
-        As condições podem variar conforme o tipo de acordo, o prazo de
-        compensação e a convenção coletiva. Por isso, não basta comparar
-        apenas o total de horas de um único dia para saber se existe saldo devido.
-      </p>
-
+      <p>É uma forma de compensação em que horas excedentes podem ser compensadas com redução de jornada ou folgas, observados os requisitos legais e o instrumento que instituiu o regime.</p>
       <h3>O que conferir?</h3>
-
-      <ul>
-        <li>Qual documento ou acordo instituiu o banco de horas.</li>
-        <li>Como são registrados créditos, débitos e compensações.</li>
-        <li>Qual prazo se aplica para compensar as horas.</li>
-        <li>Como o saldo é tratado no encerramento do contrato.</li>
-      </ul>
-
+      <ul><li>Qual acordo ou documento instituiu o banco de horas.</li><li>Como são registrados créditos, débitos e compensações.</li><li>Qual prazo se aplica para compensar as horas.</li><li>Como o saldo é tratado no encerramento do contrato.</li></ul>
     </article>
   </section>
 
   <section class="section" id="guias">
-
     <h2 class="section-title">Guias para organizar sua jornada</h2>
-
-    <p class="lead">
-      Conteúdos introdutórios para ajudar a interpretar horários e registros do trabalho.
-    </p>
-
+    <p class="lead">Conteúdos introdutórios para ajudar a interpretar horários e registros do trabalho.</p>
     <div class="grid">
-
-      <article class="card">
-        <h3>Como calcular horas trabalhadas?</h3>
-        <p>
-          Subtraia o horário de início do horário final e desconte os
-          intervalos que não integram o tempo efetivamente trabalhado.
-          Quando a jornada atravessa a meia-noite, o cálculo precisa
-          considerar a mudança de dia.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Como conferir o espelho de ponto?</h3>
-        <p>
-          Compare os registros de entrada, saída e intervalos com os horários
-          realmente praticados. Observe marcações ausentes, ajustes,
-          justificativas e o fechamento do período.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>O que é descanso semanal?</h3>
-        <p>
-          O repouso semanal remunerado é um período de descanso previsto
-          na legislação. A forma de concessão e a relação com domingos
-          e feriados devem ser analisadas conforme as normas vigentes.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Por que a convenção coletiva importa?</h3>
-        <p>
-          Convenções e acordos coletivos podem estabelecer condições
-          específicas dentro dos limites legais. Consulte o instrumento
-          aplicável à categoria e à região do contrato.
-        </p>
-      </article>
-
+      <article class="card"><h3>Como calcular horas trabalhadas?</h3><p>Calcule o tempo entre o início e o fim do expediente e desconte os intervalos que não integram o tempo efetivamente trabalhado. Em jornadas que atravessam a meia-noite, considere a mudança de dia.</p></article>
+      <article class="card"><h3>Como conferir o espelho de ponto?</h3><p>Compare os registros de entrada, saída e intervalos com os horários praticados. Observe marcações ausentes, ajustes, justificativas e o fechamento do período.</p></article>
+      <article class="card"><h3>O que é descanso semanal?</h3><p>O repouso semanal remunerado é um período de descanso previsto na legislação. A concessão e a relação com domingos e feriados devem ser analisadas conforme as normas vigentes.</p></article>
+      <article class="card"><h3>Por que a convenção coletiva importa?</h3><p>Convenções e acordos coletivos podem estabelecer condições específicas dentro dos limites legais. Consulte o instrumento aplicável à categoria e à região do contrato.</p></article>
     </div>
   </section>
 
   <section class="section faq" id="faq">
-
     <h2 class="section-title">Perguntas frequentes</h2>
-
     <div class="card">
-
-      <details>
-        <summary>A calculadora substitui o cartão de ponto?</summary>
-        <p>
-          Não. É uma ferramenta de estimativa e conferência pessoal.
-          O registro oficial de jornada é mantido pelos meios adotados
-          pelo empregador, conforme as regras aplicáveis.
-        </p>
-      </details>
-
-      <details>
-        <summary>O intervalo é contado como hora trabalhada?</summary>
-        <p>
-          Em regra, o intervalo intrajornada destinado a repouso ou
-          alimentação não integra a duração do trabalho. Existem situações
-          específicas e regras próprias que podem alterar a análise.
-        </p>
-      </details>
-
-      <details>
-        <summary>Posso usar a calculadora para escala 6x2?</summary>
-        <p>
-          Sim, para visualizar uma estimativa matemática do ciclo.
-          Isso não significa que a escala esteja automaticamente permitida;
-          confira a legislação, o contrato e as normas coletivas vigentes.
-        </p>
-      </details>
-
-      <details>
-        <summary>O resultado informa se existe direito a hora extra?</summary>
-        <p>
-          Não de forma definitiva. A ferramenta compara uma estimativa
-          com a referência selecionada. A apuração de horas extras depende
-          de todos os dias do período, limites aplicáveis, compensações
-          e regras da categoria.
-        </p>
-      </details>
-
-      <details>
-        <summary>Por que o resultado pode ser diferente do holerite?</summary>
-        <p>
-          O holerite pode considerar fechamento mensal, adicionais,
-          faltas, feriados, banco de horas, escalas especiais e critérios
-          previstos em normas coletivas. Use o resultado como ponto
-          de partida para conferência.
-        </p>
-      </details>
-
+      <details><summary>A calculadora substitui o cartão de ponto?</summary><p>Não. É uma ferramenta de estimativa e conferência pessoal. O registro oficial de jornada é mantido pelos meios adotados pelo empregador, conforme as regras aplicáveis.</p></details>
+      <details><summary>O intervalo é contado como hora trabalhada?</summary><p>Em regra, o intervalo intrajornada destinado a repouso ou alimentação não integra a duração do trabalho. Há situações específicas e regras próprias que podem alterar a análise.</p></details>
+      <details><summary>Posso usar a calculadora para escala 6x2?</summary><p>Sim, para visualizar uma estimativa matemática do ciclo. Isso não significa que a escala esteja automaticamente permitida; confira a legislação, o contrato e as normas coletivas vigentes.</p></details>
+      <details><summary>O resultado informa se tenho direito a horas extras?</summary><p>Não de forma definitiva. A ferramenta compara uma estimativa com a referência selecionada. A apuração depende dos dias do período, limites aplicáveis, compensações e regras da categoria.</p></details>
+      <details><summary>Por que o resultado pode ser diferente do holerite?</summary><p>O holerite pode considerar fechamento mensal, adicionais, faltas, feriados, banco de horas, escalas especiais e critérios previstos em normas coletivas. Use o resultado como ponto de partida para conferência.</p></details>
     </div>
   </section>
 
   <section class="section" id="fontes">
-
     <h2 class="section-title">Fontes e informações oficiais</h2>
-
     <div class="card">
-
-      <p>
-        Para consultar as regras atualizadas, priorize os textos oficiais
-        e os instrumentos coletivos aplicáveis ao seu contrato.
-      </p>
-
+      <p>Para consultar as regras atualizadas, priorize os textos oficiais e os instrumentos coletivos aplicáveis ao seu contrato.</p>
       <ul>
-        <li>
-          <a href="https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/perguntas-frequentes/jornada-de-trabalho/o-que-se-considera-jornada" target="_blank" rel="noopener noreferrer">
-            Ministério do Trabalho e Emprego — jornada normal de trabalho
-          </a>
-        </li>
-
-        <li>
-          <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/escala-5x2" target="_blank" rel="noopener noreferrer">
-            Ministério do Trabalho e Emprego — orientações sobre escala 5x2
-          </a>
-        </li>
-
-        <li>
-          <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm" target="_blank" rel="noopener noreferrer">
-            Planalto — Consolidação das Leis do Trabalho (CLT)
-          </a>
-        </li>
-
-        <li>
-          <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" rel="noopener noreferrer">
-            Planalto — Constituição Federal
-          </a>
-        </li>
+        <li><a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm" target="_blank" rel="noopener noreferrer">Planalto — Consolidação das Leis do Trabalho (CLT)</a></li>
+        <li><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" rel="noopener noreferrer">Planalto — Constituição Federal</a></li>
+        <li><a href="https://www.gov.br/trabalho-e-emprego/pt-br" target="_blank" rel="noopener noreferrer">Ministério do Trabalho e Emprego</a></li>
       </ul>
-
-      <p class="legal-note">
-        As normas podem ser alteradas. Consulte sempre a versão oficial
-        vigente e a convenção ou o acordo coletivo da categoria.
-      </p>
-
+      <p class="legal-note">As normas podem ser alteradas. Consulte a versão oficial vigente e a convenção ou o acordo coletivo da categoria.</p>
     </div>
   </section>
 
-  <section class="section" id="sobre">
+  <section class="section" id="sobre"><h2 class="section-title">Sobre o Jornada Fácil</h2><div class="card"><p>O Jornada Fácil é um projeto informativo criado para facilitar a compreensão da rotina de trabalho. Reúne uma calculadora de horários e conteúdos introdutórios sobre escalas, intervalos, horas extras e organização da jornada.</p><p>O objetivo é apresentar informações de forma simples e acessível. Os materiais têm caráter educativo e não substituem orientação jurídica, análise individual de documentos ou consulta aos órgãos competentes.</p></div></section>
 
-    <h2 class="section-title">Sobre o Jornada Fácil</h2>
+  <section class="section" id="contato"><h2 class="section-title">Contato</h2><div class="card"><p>Encontrou um erro ou deseja enviar uma sugestão?</p><p>Entre em contato: <strong>SUBSTITUA-PELO-SEU-EMAIL@EXEMPLO.COM</strong>.</p><p class="legal-note">Antes de publicar, coloque um endereço de e-mail real e monitorado.</p></div></section>
 
-    <div class="card">
+  <section class="section" id="privacidade"><h2 class="section-title">Política de privacidade</h2><div class="card">
+    <p><strong>Última atualização: 18/12/2026.</strong></p>
+    <p>Os horários informados na calculadora são processados localmente no navegador por este código e não são enviados a um servidor pelo próprio cálculo.</p>
+    <p>O site pode utilizar serviços de terceiros, como publicidade e medição de audiência, caso sejam configurados. Esses serviços podem usar cookies ou tecnologias semelhantes conforme suas próprias políticas e as escolhas de consentimento do visitante.</p>
+    <p>Se o Google AdSense estiver ativo, o Google e seus parceiros poderão usar cookies ou identificadores para exibir, medir e personalizar anúncios, conforme as configurações disponíveis e a legislação aplicável. Esta política deve ser revisada para refletir todos os serviços efetivamente instalados no site.</p>
+  </div></section>
 
-      <p>
-        O Jornada Fácil é um projeto informativo criado para facilitar
-        a compreensão da rotina de trabalho. Reúne uma calculadora de
-        horários e conteúdos introdutórios sobre escalas, intervalos,
-        horas extras e organização da jornada.
-      </p>
-
-      <p>
-        Nosso objetivo é apresentar informações de forma simples e
-        acessível. Os materiais têm caráter educativo e não substituem
-        orientação jurídica, análise individual de documentos ou consulta
-        aos órgãos competentes.
-      </p>
-
-    </div>
-  </section>
-
-  <section class="section" id="contato">
-
-    <h2 class="section-title">Contato</h2>
-
-    <div class="card">
-
-      <p>
-        Encontrou um erro ou deseja enviar uma sugestão sobre o conteúdo
-        do Jornada Fácil?
-      </p>
-
-      <p>
-        Entre em contato pelo e-mail de atendimento do site:
-        <strong>[INSIRA AQUI SEU E-MAIL DE CONTATO]</strong>.
-      </p>
-
-      <p class="legal-note">
-        Antes de publicar, substitua o texto entre colchetes por um
-        endereço de e-mail que você realmente utilize.
-      </p>
-
-    </div>
-  </section>
-
-  <section class="section" id="privacidade">
-
-    <h2 class="section-title">Política de privacidade</h2>
-
-    <div class="card">
-
-      <p><strong>Última atualização: 17/12/2026.</strong></p>
-
-      <p>
-        O Jornada Fácil busca respeitar a privacidade dos visitantes.
-        Os horários digitados na calculadora são processados no próprio
-        navegador e não são enviados por esta página a um servidor.
-      </p>
-
-      <p>
-        O site poderá utilizar serviços de terceiros, como ferramentas
-        de análise de audiência e publicidade, caso sejam configurados.
-        Esses serviços podem usar cookies ou tecnologias semelhantes
-        de acordo com suas próprias políticas e com as escolhas de
-        consentimento do visitante.
-      </p>
-
-      <p>
-        Se o Google AdSense for ativado, o Google e seus parceiros
-        poderão usar cookies ou identificadores para exibir, medir
-        e personalizar anúncios, conforme as configurações disponíveis
-        e a legislação aplicável.
-      </p>
-
-      <p>
-        O visitante pode configurar o navegador para bloquear ou excluir
-        cookies. Algumas funcionalidades de serviços externos podem
-        ser afetadas. Esta política deve ser revisada para refletir
-        todos os serviços efetivamente instalados no site.
-      </p>
-
-    </div>
-  </section>
-
-  <section class="section" id="termos">
-
-    <h2 class="section-title">Termos de uso</h2>
-
-    <div class="card">
-
-      <p><strong>Última atualização: 17/12/2026.</strong></p>
-
-      <p>
-        Ao utilizar o Jornada Fácil, o visitante concorda em usar
-        a calculadora e os conteúdos de forma responsável. A ferramenta
-        fornece estimativas matemáticas com base nos horários e
-        parâmetros informados pelo próprio usuário.
-      </p>
-
-      <p>
-        Os resultados não constituem parecer jurídico, cálculo oficial
-        de folha de pagamento ou confirmação de conformidade de uma escala.
-        A aplicação das normas depende das circunstâncias concretas,
-        da legislação vigente, do contrato e dos instrumentos coletivos.
-      </p>
-
-      <p>
-        O conteúdo é disponibilizado para fins informativos e pode ser
-        atualizado ou corrigido. O visitante deve consultar fontes
-        oficiais antes de tomar decisões relacionadas a direitos
-        ou obrigações trabalhistas.
-      </p>
-
-    </div>
-  </section>
-
+  <section class="section" id="termos"><h2 class="section-title">Termos de uso</h2><div class="card">
+    <p><strong>Última atualização: 18/12/2026.</strong></p>
+    <p>Ao utilizar o Jornada Fácil, o visitante concorda em usar a calculadora e os conteúdos de forma responsável. A ferramenta fornece estimativas matemáticas com base nos horários e parâmetros informados.</p>
+    <p>Os resultados não constituem parecer jurídico, cálculo oficial de folha de pagamento ou confirmação de conformidade de uma escala. A aplicação das normas depende das circunstâncias concretas, da legislação vigente, do contrato e dos instrumentos coletivos.</p>
+    <p>O conteúdo pode ser atualizado ou corrigido. Consulte fontes oficiais antes de tomar decisões relacionadas a direitos ou obrigações trabalhistas.</p>
+  </div></section>
 </main>
 
 <footer class="footer">
-
   <div class="wrap">
-
     <div class="footer-grid">
-
-      <div>
-        <h3>Jornada Fácil</h3>
-        <p>
-          Uma ferramenta de apoio para calcular horários e consultar
-          informações educativas sobre jornada de trabalho.
-        </p>
-      </div>
-
-      <div>
-        <h3>Navegação</h3>
-
-        <div class="footer-links">
-          <a href="#calculadora">Calculadora</a>
-          <a href="#escalas">Escalas</a>
-          <a href="#horas-extras">Horas extras</a>
-          <a href="#faq">Perguntas frequentes</a>
-        </div>
-      </div>
-
-      <div>
-        <h3>Institucional</h3>
-
-        <div class="footer-links">
-          <a href="#sobre">Sobre nós</a>
-          <a href="#contato">Contato</a>
-          <a href="#privacidade">Privacidade</a>
-          <a href="#termos">Termos de uso</a>
-        </div>
-      </div>
-
+      <div><h3>Jornada Fácil</h3><p>Ferramenta de apoio para calcular horários e consultar informações educativas sobre jornada de trabalho.</p></div>
+      <div><h3>Navegação</h3><div class="footer-links"><a href="#calculadora">Calculadora</a><a href="#escalas">Escalas</a><a href="#horas-extras">Horas extras</a><a href="#faq">Perguntas frequentes</a></div></div>
+      <div><h3>Institucional</h3><div class="footer-links"><a href="#sobre">Sobre nós</a><a href="#contato">Contato</a><a href="#privacidade">Privacidade</a><a href="#termos">Termos de uso</a></div></div>
     </div>
-
-    <div class="copyright">
-      © 2026 Jornada Fácil. Todos os direitos reservados.
-    </div>
-
+    <div class="copyright">© 2026 Jornada Fácil. Todos os direitos reservados.</div>
   </div>
 </footer>
 
 <script>
-(function() {
-
+(() => {
   const $ = id => document.getElementById(id);
-
-  const fields = [
-    'entrada',
-    'saidaIntervalo',
-    'voltaIntervalo',
-    'saida'
-  ];
-
+  const ids = ['entrada','saidaIntervalo','voltaIntervalo','saida'];
   const result = $('resultado');
 
-  function toMinutes(value) {
-    if (!value) return null;
+  const minutes = value => {
+    if (!value || !/^\d{2}:\d{2}$/.test(value)) return null;
+    const [h,m] = value.split(':').map(Number);
+    return h <= 23 && m <= 59 ? h * 60 + m : null;
+  };
 
-    const parts = value.split(':').map(Number);
-
-    return parts[0] * 60 + parts[1];
-  }
-
-  function duration(start, end) {
-    let diff = end - start;
-
-    if (diff < 0) diff += 1440;
-
-    return diff;
-  }
-
-  function formatMinutes(total) {
+  const fmt = total => {
     const h = Math.floor(total / 60);
     const m = total % 60;
+    return `${h}h ${String(m).padStart(2,'0')}min`;
+  };
 
-    return `${h}h ${String(m).padStart(2, '0')}min`;
-  }
-
-  function showError(message) {
+  const showError = message => {
     result.classList.add('show');
-
-    result.innerHTML = `
-      <strong>Confira os horários informados.</strong>
-      <p>${message}</p>
-    `;
-  }
+    result.innerHTML = `<strong>Confira os horários informados.</strong><p>${message}</p>`;
+  };
 
   $('limite').addEventListener('change', () => {
-
-    $('customWrap').classList.toggle(
-      'hidden',
-      $('limite').value !== 'custom'
-    );
-
+    $('customWrap').classList.toggle('hidden', $('limite').value !== 'custom');
   });
 
   $('calcular').addEventListener('click', () => {
-
-    const values = fields.map(id => toMinutes($(id).value));
-
+    const values = ids.map(id => minutes($(id).value));
     if (values.some(v => v === null)) {
-      showError('Preencha os quatro campos de horário.');
+      showError('Preencha os quatro campos com horários válidos.');
       return;
     }
 
-    const [start, breakStart, breakEnd, end] = values;
+    // Converte os horários em uma linha do tempo, permitindo expediente noturno.
+    const timeline = [values[0]];
+    for (let i = 1; i < values.length; i++) {
+      let next = values[i];
+      while (next <= timeline[i - 1]) next += 1440;
+      timeline.push(next);
+    }
 
-    const first = duration(start, breakStart);
-    const pause = duration(breakStart, breakEnd);
-    const second = duration(breakEnd, end);
+    const [start, breakStart, breakEnd, end] = timeline;
+    const firstPeriod = breakStart - start;
+    const breakPeriod = breakEnd - breakStart;
+    const secondPeriod = end - breakEnd;
+    const daily = firstPeriod + secondPeriod;
 
-    const daily = first + second;
-
-    if (
-      first === 0 ||
-      second === 0 ||
-      pause === 0 ||
-      daily > 20 * 60
-    ) {
-      showError(
-        'A sequência informada parece inválida. Confira a entrada, o intervalo e a saída.'
-      );
-
+    if (firstPeriod <= 0 || breakPeriod <= 0 || secondPeriod <= 0 || daily > 20 * 60) {
+      showError('A sequência informada é inválida ou ultrapassa 20 horas trabalhadas. Confira a entrada, o intervalo e a saída.');
       return;
     }
 
     const scale = Number($('escala').value);
+    const weeklyAverage = scale === 5 ? daily * 5 : daily * 6 * 7 / 8;
+    const cycleTotal = daily * (scale === 5 ? 5 : 6);
 
-    const weeklyEquivalent = scale === 5
-      ? daily * 5
-      : daily * 6 * 7 / 8;
-
-    const cycleTotal = scale === 5
-      ? daily * 5
-      : daily * 6;
-
-    let limit = $('limite').value === 'custom'
-      ? Number($('customHours').value) * 60
-      : Number($('limite').value) * 60;
-
-    if (!Number.isFinite(limit) || limit <= 0) {
-      showError('Informe um limite semanal válido.');
-      return;
+    let reference;
+    if ($('limite').value === 'custom') {
+      const custom = Number($('customHours').value);
+      if (!Number.isFinite(custom) || custom <= 0 || custom > 168) {
+        showError('Informe uma referência válida, maior que zero e de até 168 horas.');
+        return;
+      }
+      reference = custom * 60;
+    } else {
+      reference = Number($('limite').value) * 60;
     }
 
-    const delta = weeklyEquivalent - limit;
-
-    const comparison = delta > 0
-      ? `A estimativa fica ${formatMinutes(Math.round(delta))} acima da referência selecionada.`
-      : `A estimativa fica ${formatMinutes(Math.round(Math.abs(delta)))} abaixo da referência selecionada.`;
-
-    // Aviso independente da referência personalizada.
-    const exceeds42 = weeklyEquivalent > 42 * 60;
-
-    const excess42 = Math.round(weeklyEquivalent - 42 * 60);
-
-    const thresholdNotice = exceeds42
-
-      ? `
-        <div class="threshold-alert" role="alert" aria-live="assertive">
-
-          <h3>⚠ AVISO: LIMITE DE 42 HORAS ULTRAPASSADO!</h3>
-
-          <span class="alert-total">
-            ${formatMinutes(Math.round(weeklyEquivalent))}
-          </span>
-
-          <p>
-            <strong>
-              Você ultrapassou a referência de 42 horas em
-              ${formatMinutes(excess42)}.
-            </strong>
-          </p>
-
-          <p>
-            Confira sua jornada, os registros de ponto e as regras
-            aplicáveis ao seu contrato.
-          </p>
-
-        </div>
-      `
-
-      : `
-        <div class="within-limit" role="status">
-
-          <strong>✓ Jornada dentro da referência de 42 horas.</strong>
-
-          <p>
-            Estimativa: ${formatMinutes(Math.round(weeklyEquivalent))}
-            por semana.
-          </p>
-
-        </div>
-      `;
-
-    const warning = scale === 6
-
-      ? `
-        <div class="notice">
-
-          <strong>Atenção:</strong>
-
-          6x2 é um ciclo de oito dias. A média matemática não confirma
-          que a escala esteja juridicamente adequada. Verifique as regras
-          atuais sobre dias de trabalho, repousos, contrato e norma coletiva.
-
-        </div>
-      `
-
-      : `
-        <div class="notice">
-
-          <strong>Importante:</strong>
-
-          o cálculo é uma estimativa baseada em cinco dias iguais
-          de trabalho. A distribuição real dos horários e descansos
-          deve ser conferida no período completo.
-
-        </div>
-      `;
+    const delta = Math.round(weeklyAverage - reference);
+    const above = delta > 0;
+    const comparison = above
+      ? `A média calculada fica ${fmt(delta)} acima da referência escolhida.`
+      : delta < 0
+        ? `A média calculada fica ${fmt(Math.abs(delta))} abaixo da referência escolhida.`
+        : 'A média calculada é igual à referência escolhida.';
 
     result.classList.add('show');
-
     result.innerHTML = `
-
       <strong>Resultado da sua jornada</strong>
-
-      ${thresholdNotice}
-
-      <div class="result-grid">
-
-        <div class="metric">
-          <small>Horas trabalhadas por dia</small>
-          <b>${formatMinutes(daily)}</b>
-        </div>
-
-        <div class="metric">
-          <small>Intervalo informado</small>
-          <b>${formatMinutes(pause)}</b>
-        </div>
-
-        <div class="metric">
-          <small>Estimativa semanal média</small>
-          <b>${formatMinutes(Math.round(weeklyEquivalent))}</b>
-        </div>
-
+      <div class="comparison ${above ? 'above' : 'below'}">
+        <strong>${above ? 'Atenção à comparação:' : 'Comparação com a referência:'}</strong>
+        <p>${comparison}</p>
+        <p>Esta comparação é matemática. Ultrapassar a referência escolhida não significa, isoladamente, que houve infração ou que todas as horas sejam automaticamente extras.</p>
       </div>
-
-      <p>
-        <strong>Comparação:</strong>
-        ${comparison}
-      </p>
-
-      <p>
-        <strong>Total no período de referência:</strong>
-
-        ${formatMinutes(cycleTotal)}
-
-        ${
-          scale === 6
-            ? 'em seis dias de trabalho no ciclo de oito dias'
-            : 'em cinco dias de trabalho na semana'
-        }.
-      </p>
-
-      ${warning}
-
+      <div class="result-grid">
+        <div class="metric"><small>Horas trabalhadas por dia</small><b>${fmt(daily)}</b></div>
+        <div class="metric"><small>Intervalo informado</small><b>${fmt(breakPeriod)}</b></div>
+        <div class="metric"><small>Média semanal estimada</small><b>${fmt(Math.round(weeklyAverage))}</b></div>
+      </div>
+      <p><strong>Tempo trabalhado no ciclo informado:</strong> ${fmt(cycleTotal)} ${
+        scale === 6 ? 'em seis dias de trabalho no ciclo de oito dias.' : 'em cinco dias de trabalho considerados na semana.'
+      }</p>
+      <div class="notice"><strong>Importante:</strong> a média pressupõe que todos os dias trabalhados tenham a mesma duração. A escala, os descansos, os limites diários e semanais, o contrato e a convenção coletiva precisam ser analisados em conjunto. A referência selecionada não é, por si só, um limite legal universal.</div>
     `;
-
-    result.scrollIntoView({
-      behavior: 'smooth',
-      block: 'nearest'
-    });
-
+    result.scrollIntoView({behavior:'smooth', block:'nearest'});
   });
 
   $('limpar').addEventListener('click', () => {
-
-    fields.forEach(id => {
-      $(id).value = '';
-    });
-
+    ids.forEach(id => $(id).value = '');
     $('escala').value = '5';
     $('limite').value = '42';
     $('customHours').value = '42';
-
     $('customWrap').classList.add('hidden');
-
     result.classList.remove('show');
     result.innerHTML = '';
-
   });
-
 })();
 </script>
-
 </body>
 </html>
