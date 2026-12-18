@@ -12,10 +12,17 @@
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif}
     a{color:var(--blue)}.wrap{width:min(1120px,92%);margin:auto}.topbar{background:var(--navy);color:#fff}.topbar-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:1.35rem;font-weight:800;color:#fff;text-decoration:none;letter-spacing:-.4px}.brand span{color:#60c5ff}.nav{display:flex;gap:18px;flex-wrap:wrap}.nav a{color:#e7efff;text-decoration:none;font-size:.92rem}.nav a:hover{text-decoration:underline}
     .hero{background:linear-gradient(120deg,#10233f,#17477c);color:white;padding:58px 0 52px}.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:0 0 15px;max-width:760px}.hero p{max-width:720px;color:#d9e8fa;margin:0;font-size:1.08rem}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-block;padding:11px 18px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;border:0;font-weight:700;cursor:pointer}.btn.light{background:#fff;color:var(--navy)}.btn:hover{filter:brightness(.95)}
-    main{padding:30px 0 60px}.section{margin:28px 0;scroll-margin-top:20px}.section-title{font-size:1.8rem;line-height:1.2;margin:0 0 8px;color:var(--navy)}.lead{color:var(--muted);margin:0 0 20px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 5px 20px rgba(15,35,65,.045)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #bfdbfe;border-color:var(--blue)}.hint{font-size:.86rem;color:var(--muted);margin:6px 0 0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.result{margin-top:20px;padding:18px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;display:none}.result.show{display:block}.result strong{color:var(--navy)}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.metric{background:#fff;border:1px solid #dbeafe;border-radius:10px;padding:12px}.metric small{display:block;color:var(--muted)}.metric b{font-size:1.3rem;color:var(--navy)}.notice{border-left:4px solid #eab308;background:#fffbeb;padding:14px 16px;border-radius:8px;color:#713f12;margin-top:16px}.legal-note{font-size:.9rem;color:var(--muted)}
+    main{padding:30px 0 60px}.section{margin:28px 0;scroll-margin-top:20px}.section-title{font-size:1.8rem;line-height:1.2;margin:0 0 8px;color:var(--navy)}.lead{color:var(--muted);margin:0 0 20px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 5px 20px rgba(15,35,65,.045)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{min-width:0}.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}.field input,.field select,.field textarea{display:block;width:100%;max-width:100%;min-width:0;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}.field input[type=time]{min-height:50px;padding:10px 12px;font-size:16px;line-height:1.3;appearance:auto;-webkit-appearance:auto}.actions .btn{flex:1 1 150px;text-align:center}.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #bfdbfe;border-color:var(--blue)}.hint{font-size:.86rem;color:var(--muted);margin:6px 0 0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.result{margin-top:20px;padding:18px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;display:none}.result.show{display:block}.result strong{color:var(--navy)}
+    .threshold-alert{margin:18px 0;padding:18px;border:2px solid #dc2626;border-left:7px solid #dc2626;border-radius:12px;background:#fef2f2;color:#7f1d1d}
+    .threshold-alert h3{margin:0 0 8px;color:#b91c1c;font-size:1.08rem}
+    .threshold-alert .alert-total{display:block;font-size:1.8rem;font-weight:800;line-height:1.25;margin:6px 0}
+    .threshold-alert p{margin:5px 0}
+    .within-limit{margin:18px 0;padding:14px 16px;border:1px solid #86efac;border-left:5px solid #16a34a;border-radius:10px;background:#f0fdf4;color:#166534}
+    .within-limit strong{color:#166534}
+    .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.metric{background:#fff;border:1px solid #dbeafe;border-radius:10px;padding:12px}.metric small{display:block;color:var(--muted)}.metric b{font-size:1.3rem;color:var(--navy)}.notice{border-left:4px solid #eab308;background:#fffbeb;padding:14px 16px;border-radius:8px;color:#713f12;margin-top:16px}.legal-note{font-size:.9rem;color:var(--muted)}
     article h3,.card h3{color:var(--navy);margin:0 0 8px}article p{margin:0 0 12px}article ul{padding-left:22px}.article-card{margin:14px 0}.article-card p:last-child{margin-bottom:0}.faq details{padding:15px 0;border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font-weight:700;color:var(--navy)}.faq details p{margin:10px 0 0;color:#475569}.pill{display:inline-block;background:#eaf2ff;color:#1d4ed8;padding:4px 10px;border-radius:99px;font-size:.78rem;font-weight:700;margin-bottom:10px}
     .ad-slot{min-height:90px;border:1px dashed #cbd5e1;border-radius:12px;background:#f8fafc;color:#94a3b8;display:flex;align-items:center;justify-content:center;text-align:center;margin:24px 0;padding:12px;font-size:.85rem}.footer{background:#0b1930;color:#dbeafe;padding:34px 0}.footer a{color:#bfdbfe}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}.footer h3{color:#fff;margin-top:0}.footer-links{display:grid;gap:7px}.copyright{border-top:1px solid #29405f;margin-top:24px;padding-top:16px;font-size:.88rem;color:#a9bdd8}.hidden{display:none}
-    @media(max-width:760px){.topbar-inner{align-items:flex-start;flex-direction:column;padding:16px 0}.nav{gap:12px}.hero{padding:42px 0}.grid,.fields,.footer-grid{grid-template-columns:1fr}.result-grid{grid-template-columns:1fr}.card{padding:18px}.section-title{font-size:1.55rem}}
+    @media(max-width:760px){.topbar-inner{align-items:flex-start;flex-direction:column;padding:16px 0}.nav{gap:12px}.hero{padding:42px 0}.grid,.fields,.footer-grid{grid-template-columns:minmax(0,1fr)}.fields{gap:14px}.field{width:100%;min-width:0}.field input[type=time]{width:100%;min-height:52px;font-size:16px}.actions{display:grid;grid-template-columns:1fr;gap:10px}.actions .btn{width:100%;min-height:48px}.result-grid{grid-template-columns:1fr}.card{padding:18px}.section-title{font-size:1.55rem}}
   </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7094301464664399"
      crossorigin="anonymous"></script>
@@ -241,12 +248,29 @@
     const comparison=delta>0
       ? `A estimativa fica ${formatMinutes(Math.round(delta))} acima da referência selecionada.`
       : `A estimativa fica ${formatMinutes(Math.round(Math.abs(delta)))} abaixo da referência selecionada.`;
+
+    // O alerta de 42 horas é independente da referência personalizada escolhida.
+    const exceeds42 = weeklyEquivalent > 42*60;
+    const excess42 = Math.round(weeklyEquivalent - 42*60);
+    const thresholdNotice = exceeds42
+      ? `<div class="threshold-alert" role="alert" aria-live="assertive">
+          <h3>⚠ AVISO: LIMITE DE 42 HORAS ULTRAPASSADO!</h3>
+          <span class="alert-total">${formatMinutes(Math.round(weeklyEquivalent))}</span>
+          <p><strong>Você ultrapassou a referência de 42 horas em ${formatMinutes(excess42)}.</strong></p>
+          <p>Confira sua jornada, os registros de ponto e as regras aplicáveis ao seu contrato.</p>
+        </div>`
+      : `<div class="within-limit" role="status">
+          <strong>✓ Jornada dentro da referência de 42 horas.</strong>
+          <p>Estimativa: ${formatMinutes(Math.round(weeklyEquivalent))} por semana.</p>
+        </div>`;
+
     let warning=scale===6
       ? '<div class="notice"><strong>Atenção:</strong> 6x2 é um ciclo de oito dias. A média matemática não confirma que a escala esteja juridicamente adequada. Verifique as regras atuais sobre dias de trabalho, repousos, contrato e norma coletiva.</div>'
       : '<div class="notice"><strong>Importante:</strong> o cálculo é uma estimativa baseada em cinco dias iguais de trabalho. A distribuição real dos horários e descansos deve ser conferida no período completo.</div>';
     result.classList.add('show');
     result.innerHTML=`
       <strong>Resultado da sua jornada</strong>
+      ${thresholdNotice}
       <div class="result-grid">
         <div class="metric"><small>Horas trabalhadas por dia</small><b>${formatMinutes(daily)}</b></div>
         <div class="metric"><small>Intervalo informado</small><b>${formatMinutes(pause)}</b></div>
